@@ -1,21 +1,25 @@
 import { useState, type FormEvent } from "react";
-import AuthService from "../service/AuthService";
 import { useNavigate } from "react-router";
+import { useAuth } from "../hooks/useAuth";
 
 export default function Login() {
     const [email, setEmail] = useState("");
     const [senha, setSenha] = useState("");
     const navigate = useNavigate();
+    const { login } = useAuth();
 
 
     function realizarLogin(evento: FormEvent<HTMLFormElement>){
         evento.preventDefault();
-        AuthService.realizarLogin(email, senha).then((usuario) => {
-            console.log(usuario.email+" logado com sucesso!");
+        login(email, senha).then(() => {
             navigate("/livros");
         }).catch(erro => {
             alert(erro);
         })
+    }
+
+    function voltar() {
+        navigate("/");
     }
 
     return (
@@ -40,6 +44,9 @@ export default function Login() {
                             value={senha} onChange={(e) => setSenha(e.target.value)}
                         />
                     </div>
+                    <button type="button" className="w3-button w3-theme w3-border w3-round w3-large" onClick={voltar}>
+                        <i className="fa fa-arrow-left"></i> Voltar
+                    </button> 
                     <input className="w3-button w3-theme w3-black w3-round w3-large"
                         type="submit" value="Login" /> 
                 </form>

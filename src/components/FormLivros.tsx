@@ -1,15 +1,15 @@
 import { useState, type FormEvent } from "react"
 import LivroApiService from "../service/LivroApiService";
-import AuthService from "../service/AuthService";
+import { useAuth } from "../hooks/useAuth";
 
 export default function FormLivros() {
     const [titulo, setTitulo] = useState("");
     const [preco, setPreco] = useState(0);
+    const {usuario} = useAuth()
     
     function cadastrarLivro(evento: FormEvent<HTMLFormElement>){
         evento.preventDefault();
-
-        if(!AuthService.verificarToken()){
+        if(!usuario){
             alert("Você precisa estar logado para realizar esta operação!");
             return;
         }

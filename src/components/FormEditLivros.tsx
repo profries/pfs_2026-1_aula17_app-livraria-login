@@ -1,12 +1,13 @@
 import { useEffect, useState, type FormEvent } from "react";
 import { useNavigate, useParams } from 'react-router';
 import LivroApiService from "../service/LivroApiService";
-import AuthService from "../service/AuthService";
+import { useAuth } from "../hooks/useAuth";
 
 export default function FormEditLivros(){
     const { id } = useParams();
     const idNumerico = Number(id)
     const navigate = useNavigate();
+    const { usuario } = useAuth();
     const [titulo, setTitulo] = useState("");
     const [preco, setPreco] = useState(0);
 
@@ -20,8 +21,7 @@ export default function FormEditLivros(){
 
     const editarLivro = (event:  FormEvent<HTMLFormElement>) => {
         event.preventDefault();
-
-        if(!AuthService.verificarToken()){
+        if(!usuario){
             alert("Você precisa estar logado para realizar esta operação!");
             return;
         }

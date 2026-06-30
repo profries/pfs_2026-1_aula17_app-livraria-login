@@ -25,26 +25,34 @@
       "id": "4"
     },
     {
-      "id": "5",
       "titulo": "Livro 5",
       "imagem": "pequenoprincipe.jpg",
-      "preco": 100
+      "preco": 60,
+      "id": "5"
     },
     {
       "titulo": "Livro 6",
       "imagem": "pequenoprincipe.jpg",
-      "preco": 120,
+      "preco": 38,
       "id": "6"
+    },
+    {
+      "id": "3518",
+      "titulo": "Livro 7",
+      "imagem": "pequenoprincipe.jpg",
+      "preco": 100
     }
   ],
   "usuarios": [
     {
+      "nome":"Usuario1",
       "email": "usuario1@mail.com",
       "senha": "12345",
       "token": "xyzw",
       "id": "8c28"
     },
     {
+      "nome":"Usuario2",
       "email": "usuario2@mail.com",
       "senha": "54321",
       "token": "wzyx",

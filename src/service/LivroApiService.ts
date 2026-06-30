@@ -1,20 +1,20 @@
-import axios from "axios";
+import { api } from "./Api";
 
-const URI = "http://localhost:3000/livros";
+const URI = "/livros";
 
 async function listar() {
-    const response = await axios.get(URI);
+    const response = await api.get(URI);
     return response.data;
 }
 
 async function inserir(livro: any){
-    const response = await axios.post(URI, livro);
+    const response = await api.post(URI, livro);
     return response.data;
 }
 
 async function buscarPorId(id?: number) {
     if(id) {
-        const response = await axios.get(URI+"/"+id);
+        const response = await api.get(URI+"/"+id);
         return response.data;
     }
     else {
@@ -24,7 +24,7 @@ async function buscarPorId(id?: number) {
 
 async function atualizar(id?:number, livro?: any) {
     if(id && livro){
-        const response = await axios.put(URI+"/"+id, livro)
+        const response = await api.put(URI+"/"+id, livro)
         return response.data;
     }
     else {

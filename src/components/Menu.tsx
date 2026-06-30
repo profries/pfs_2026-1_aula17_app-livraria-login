@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { Link } from "react-router";
+import BotaoLoginLogout from "./BotaoLoginLogout";
 
 export default function Menu() {
 
@@ -20,9 +21,7 @@ export default function Menu() {
                 <Link to="/" className="w3-bar-item w3-button w3-hide-small">Home</Link>                
                 <Link to="/livros" className="w3-bar-item w3-button">Livros</Link>
                 <Link to="/novo" className="w3-bar-item w3-button">Cadastro</Link>
-                <a href="#" className="w3-bar-item w3-button w3-right">
-                    <i className="fa fa-search w3-xlarge"></i>
-                </a>
+                <BotaoLoginLogout className="w3-bar-item w3-button w3-right" />
             </nav>
             <nav id="menu-mobile" className={classMenuMobile + ((selecionado) ?" w3-show" :"")}>
                 <Link to="/" className="w3-bar-item w3-button w3-hide-small">Home</Link>                
