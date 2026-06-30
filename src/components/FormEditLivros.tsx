@@ -1,6 +1,7 @@
 import { useEffect, useState, type FormEvent } from "react";
 import { useNavigate, useParams } from 'react-router';
 import LivroApiService from "../service/LivroApiService";
+import AuthService from "../service/AuthService";
 
 export default function FormEditLivros(){
     const { id } = useParams();
@@ -15,10 +16,16 @@ export default function FormEditLivros(){
             setTitulo(livro.titulo);
             setPreco(parseInt(livro.preco));       
         })
-    }, [])
+    }, [idNumerico])
 
     const editarLivro = (event:  FormEvent<HTMLFormElement>) => {
         event.preventDefault();
+
+        if(!AuthService.verificarToken()){
+            alert("Você precisa estar logado para realizar esta operação!");
+            return;
+        }
+
         LivroApiService.atualizar(idNumerico, {
             titulo: titulo,
             imagem:"pequenoprincipe.jpg", 

@@ -1,12 +1,21 @@
 import { useState, type FormEvent } from "react";
+import AuthService from "../service/AuthService";
+import { useNavigate } from "react-router";
 
 export default function Login() {
     const [email, setEmail] = useState("");
     const [senha, setSenha] = useState("");
+    const navigate = useNavigate();
+
 
     function realizarLogin(evento: FormEvent<HTMLFormElement>){
         evento.preventDefault();
-        alert("Realizando Login...")
+        AuthService.realizarLogin(email, senha).then((usuario) => {
+            console.log(usuario.email+" logado com sucesso!");
+            navigate("/livros");
+        }).catch(erro => {
+            alert(erro);
+        })
     }
 
     return (

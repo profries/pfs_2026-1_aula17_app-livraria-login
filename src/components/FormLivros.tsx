@@ -1,5 +1,6 @@
 import { useState, type FormEvent } from "react"
 import LivroApiService from "../service/LivroApiService";
+import AuthService from "../service/AuthService";
 
 export default function FormLivros() {
     const [titulo, setTitulo] = useState("");
@@ -7,6 +8,12 @@ export default function FormLivros() {
     
     function cadastrarLivro(evento: FormEvent<HTMLFormElement>){
         evento.preventDefault();
+
+        if(!AuthService.verificarToken()){
+            alert("Você precisa estar logado para realizar esta operação!");
+            return;
+        }
+
         LivroApiService.inserir({
             titulo: titulo,
             imagem: "pequenoprincipe.jpg",

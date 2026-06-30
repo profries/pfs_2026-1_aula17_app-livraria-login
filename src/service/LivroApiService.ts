@@ -22,7 +22,7 @@ async function buscarPorId(id?: number) {
     }
 }
 
-async function atualizar(id?:number, livro?:any) {
+async function atualizar(id?:number, livro?: any) {
     if(id && livro){
         const response = await axios.put(URI+"/"+id, livro)
         return response.data;
